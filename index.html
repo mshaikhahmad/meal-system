@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام MEAL - مؤسسة إحسان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شعار المؤسسة -->
+    <header class="header">
+        <div class="header-left">
+            <img src="assets/logo.png" alt="شعار مؤسسة إحسان" class="logo" onerror="this.style.display='none'">
+        </div>
+        <div class="header-center">
+            <h1>قسم المراقبة والتقييم والمساءلة والتعلم (MEAL)</h1>
+        </div>
+        <div class="header-right"></div>
+    </header>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginSection" class="section">
+        <div class="card">
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="اسم المستخدم" required>
+                <div class="password-field">
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                    <button type="button" id="togglePassword">👁️</button>
+                </div>
+                <button type="submit">دخول</button>
+                <p id="loginError" class="error"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="dashboardSection" class="section hidden">
+        <div class="user-info">
+            <span id="currentUser">مرحباً، <strong>المستخدم</strong></span>
+            <button id="logoutBtn">خروج</button>
+        </div>
+
+        <div class="container">
+            <!-- شريط التنقل -->
+            <nav class="sidebar" id="sidebar">
+                <button data-tab="projects">المشاريع</button>
+                <button data-tab="activityTypes">أنواع الأنشطة</button>
+                <button data-tab="activities">الأنشطة اليومية</button>
+                <button data-tab="users">إدارة المستخدمين</button>
+                <button data-tab="reports">التقارير</button>
+                <button data-tab="export">التصدير</button>
+            </nav>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="main-content">
+                <!-- المشاريع -->
+                <section id="projects" class="tab-content hidden">
+                    <h2>إدارة المشاريع</h2>
+                    <button id="addProjectBtn">إضافة مشروع</button>
+                    <div id="projectForm" class="form hidden">
+                        <input type="hidden" id="editProjectId">
+                        <input type="text" id="projectCode" placeholder="رمز المشروع" required>
+                        <input type="text" id="projectName" placeholder="اسم المشروع" required>
+                        <div class="form-group">
+                            <label for="projectsList">تاريخ البدء</label>
+                        <input type="date" id="projectStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="projectEndDate">تاريخ الانتهاء</label>
+                             <input type="date" id="projectEndDate">
+                        </div>
+                        <div class="form-buttons">
+                            <button id="saveProjectBtn">حفظ</button>
+                            <button id="cancelProjectBtn">إلغاء</button>
+                        </div>
+                    </div>
+                    <div id="projectsList"></div>
+                </section>
+
+                <!-- أنواع الأنشطة -->
+                <section id="activityTypes" class="tab-content hidden">
+                    <h2>إدارة أنواع الأنشطة</h2>
+                    <form id="addActivityTypeForm">
+                        <input type="text" id="newActivityType" placeholder="اسم نوع النشاط" required>
+                        <button type="submit">إضافة</button>
+                    </form>
+                    <div id="activityTypesList"></div>
+                </section>
+
+                <!-- الأنشطة اليومية -->
+                <section id="activities" class="tab-content hidden">
+                    <h2>الأنشطة اليومية</h2>
+                    <form id="addActivityForm">
+                        <input type="text" id="governorate" placeholder="المحافظة">
+                        <input type="text" id="district" placeholder="المنطقة">
+                        <input type="text" id="subDistrict" placeholder="الناحية">
+                        <input type="text" id="village" placeholder="القرية">
+                        <select id="projectId" required>
+                            <option value="">اختر المشروع</option>
+                        </select>
+                        <select id="activityTypeId" required>
+                            <option value="">اختر نوع النشاط</option>
+                        </select>
+                        <div class="form-group">
+                        <label for="activityDate">التاريخ</label>
+                        <input type="date" id="activityDate" required>
+                        </div>
+                        <input type="number" id="surveysDone" placeholder="عدد الاستبيانات" min="0">
+                        <textarea id="notes" placeholder="ملاحظات"></textarea>
+                        <button type="submit">حفظ النشاط</button>
+                    </form>
+                    <div id="activitiesList"></div>
+                </section>
+
+                <!-- إدارة المستخدمين -->
+                <section id="users" class="tab-content hidden">
+                    <h2>إدارة المستخدمين</h2>
+                    <form id="addUserForm">
+                        <input type="text" id="newUsername" placeholder="اسم المستخدم" required>
+                        <input type="password" id="userPassword" placeholder="كلمة المرور" required>
+                        <select id="userRole" required>
+                            <option value="">اختر الدور</option>
+                            <option value="مدير">مدير</option>
+                            <option value="مسؤول_مشروع">مسؤول مشروع</option>
+                            <option value="مراقب">مراقب</option>
+                        </select>
+                        <select id="userProject" style="display:none;" required>
+                            <option value="">اختر المشروع</option>
+                        </select>
+                        <button type="submit">إضافة مستخدم</button>
+                    </form>
+                    <div id="usersList"></div>
+                    
+                    <!-- نموذج تغيير كلمة المرور -->
+                    <div id="changePasswordForm" class="form hidden">
+                        <h3>تغيير كلمة المرور</h3>
+                        <input type="password" id="currentPassword" placeholder="كلمة المرور الحالية" required>
+                        <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة" required>
+                        <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور" required>
+                        <button type="submit">حفظ كلمة المرور</button>
+                    </div>
+                </section>
+
+                <!-- التقارير -->
+                <section id="reports" class="tab-content hidden">
+                    <h2>التقارير</h2>
+                    
+                    <!-- فلاتر التقارير -->
+                    <div class="filters">
+                        <select id="reportProjectFilter">
+                            <option value="">جميع المشاريع</option>
+                        </select>
+                        <select id="reportActivityTypeFilter">
+                            <option value="">جميع أنواع الأنشطة</option>
+                        </select>
+                        <select id="reportGovernorateFilter">
+                            <option value="">جميع المحافظات</option>
+                        </select>
+                        <select id="reportDistrictFilter">
+                            <option value="">جميع المناطق</option>
+                        </select>
+                        <button id="applyReportFilters">تحديث</button>
+                    </div>
+                    
+                    <div id="reportsContent"></div>
+                </section>
+
+                <!-- التصدير -->
+                <section id="export" class="tab-content hidden">
+                    <h2>التصدير</h2>
+                    <button id="exportActivitiesBtn">تصدير الأنشطة إلى Excel</button>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- مربع حوار التأكيد -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>تأكيد الحذف</h3>
+            <p id="confirmMessage">هل أنت متأكد؟</p>
+            <div class="modal-buttons">
+                <button id="confirmYes">نعم</button>
+                <button id="confirmNo">لا</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبات خارجية -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
